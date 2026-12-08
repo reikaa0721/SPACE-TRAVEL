@@ -118,8 +118,25 @@ async function testFlight(mode) {
   }
 }
 
+async function testResponsiveWidths() {
+  const page = await browser.newPage();
+  const widths = [320,390,490,491,600,650,651,760,768,1024,1440,1920];
+  try {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const response = await page.goto(base);
+      assert.equal(response.status(),200);
+      await page.locator('#do-burn').waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
+    }
+    console.log('responsive PASS | ' + widths.join(', ') + ' CSS px | 无横向溢出');
+  } finally {
+    await page.close();
+  }
+}
+
 try {
-  const results = await Promise.allSettled(['desktop','mobile'].map(testFlight));
+  const results = await Promise.allSettled([testFlight('desktop'),testFlight('mobile'),testResponsiveWidths()]);
   for (const result of results) if (result.status === 'rejected') console.error(result.reason);
   if (results.some(result => result.status === 'rejected')) process.exitCode = 1;
 } finally {

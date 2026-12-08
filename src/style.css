@@ -213,7 +213,7 @@ output { color: #d7b7ff; font: 12px var(--mono); }
   .viewport { height: clamp(330px,49vh,475px); }
   .page-heading { margin-bottom: 16px; }
 }
-@media (max-width: 490px) {
+@media (max-width: 650px) {
   .header-inner { grid-template-columns: 1fr auto; gap: 0; min-height: 0; padding-top: 9px; }
   .nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; height: 42px; gap: 2px; margin-top: 5px; }
   .nav button { padding: 0 8px; font-size: 12px; gap: 5px; flex: 1; }
@@ -222,6 +222,8 @@ output { color: #d7b7ff; font: 12px var(--mono); }
   .brand-mark { width: 36px; height: 36px; }
   .brand-mark svg { width: 22px; }
   .brand strong { font-size: 15px; }
+}
+@media (max-width: 490px) {
   .sidebar { grid-template-columns: minmax(0,1fr); }
   .dashboard,.header-inner { padding-inline: 11px; }
   .dashboard { padding-top: 17px; }
