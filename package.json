@@ -1,0 +1,17 @@
+{
+  "name": "space-travel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "test": "node --test tests/physics.test.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1",
+    "vite": "7.3.1"
+  }
+}
